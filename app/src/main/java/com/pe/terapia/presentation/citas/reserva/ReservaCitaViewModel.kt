@@ -152,7 +152,7 @@ class ReservaCitaViewModel(
         val psicologoId = _uiState.value.psicologoSeleccionado?.id ?: return
         val sedeId = sede.id
         val hoy = LocalDate.now(ZoneId.of("America/Lima"))
-        val fechas = (0..13).map { hoy.plusDays(it.toLong()).toString() }
+        val fechas = (0..20).map { hoy.plusDays(it.toLong()).toString() }
 
         // PARALELIZACION DE CONSULTAS
         cargarFechasJob = viewModelScope.launch {

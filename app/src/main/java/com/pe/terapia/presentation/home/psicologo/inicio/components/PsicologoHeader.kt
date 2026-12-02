@@ -32,7 +32,7 @@ internal fun PsicologoHeader(
     onVerNotificaciones: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val fechaHoy = LocalDate.now().format(DateTimeFormatter.ofPattern("d 'de' MMMM", Locale("es", "ES")))
+    val fechaHoy = LocalDate.now().format(DateTimeFormatter.ofPattern("d 'de' MMMM", Locale.forLanguageTag("es-ES")))
     val nombreMostrado = if (nombrePsicologo.isNotBlank()) "Dr(a). $nombrePsicologo" else "Doctor(a)"
 
     Column(modifier = modifier.fillMaxWidth()) {

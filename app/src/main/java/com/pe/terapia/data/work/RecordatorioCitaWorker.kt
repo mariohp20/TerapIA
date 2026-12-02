@@ -56,7 +56,7 @@ class RecordatorioCitaWorker(
 
         crearCanalSiHaceFalta()
         val zona = ZoneId.of("America/Lima")
-        val fechaHora = DateTimeFormatter.ofPattern("EEE d 'de' MMMM, HH:mm", Locale("es", "PE"))
+        val fechaHora = DateTimeFormatter.ofPattern("EEE d 'de' MMMM, HH:mm", Locale.forLanguageTag("es-PE"))
             .withZone(zona)
             .format(Instant.ofEpochMilli(inicio))
         val cuerpo = if (rol == Rol.PSICOLOGO.valor) {
@@ -96,10 +96,8 @@ class RecordatorioCitaWorker(
             ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return Result.success()
         if (!NotificationManagerCompat.from(applicationContext).areNotificationsEnabled()) return Result.success()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            if (manager.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManager.IMPORTANCE_NONE) return Result.success()
-        }
+        val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (manager.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManager.IMPORTANCE_NONE) return Result.success()
 
         val intent = Intent(applicationContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -132,7 +130,6 @@ class RecordatorioCitaWorker(
     }
 
     private fun crearCanalSiHaceFalta() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (manager.getNotificationChannel(CHANNEL_ID) == null) {
             manager.createNotificationChannel(

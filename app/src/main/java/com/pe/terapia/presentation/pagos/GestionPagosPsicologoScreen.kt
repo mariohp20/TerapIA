@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import java.util.Locale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pe.terapia.domain.model.Pago
@@ -91,7 +92,7 @@ fun PagoPendienteCard(
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Text(
-                text = "Consulta - Monto: S/ ${String.format("%.2f", pago.monto)} ${pago.moneda}",
+                text = "Consulta - Monto: S/ ${String.format(Locale.forLanguageTag("es-PE"), "%.2f", pago.monto)} ${pago.moneda}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface

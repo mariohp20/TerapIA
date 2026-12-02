@@ -1,10 +1,42 @@
 <resources>
+    <string name="home_ver_todas">Ver todas →</string>
+    <string name="recomendador_acceso_titulo">Recursos para tu bienestar</string>
+    <string name="recomendador_acceso_descripcion">Explora material general recomendado según el tema que elijas.</string>
+    <string name="recomendador_titulo">Recursos de bienestar</string>
+    <string name="recomendador_elegir_tema">Elige un tema general</string>
+    <string name="recomendador_privacidad">La IA selecciona dos recursos informativos del catálogo de la app. Solo se envían el tema elegido y las opciones disponibles; no enviamos citas, notas ni historia clínica.</string>
+    <string name="recomendador_boton">Recomendar recursos</string>
+    <string name="recomendador_error">No se pudieron cargar los recursos. Inténtalo de nuevo.</string>
+    <string name="recomendador_duracion">Duración aproximada: %1$s</string>
+    <string name="recomendador_disclaimer">Material informativo general; no reemplaza una evaluación ni la orientación de un profesional.</string>
+    <string name="accion_volver">Volver</string>
+    <string name="auth_google_sin_credencial">No se encontró una cuenta de Google disponible en este dispositivo.</string>
+    <string name="admin_horario_titulo">Configurar horario</string>
+    <string name="admin_horario_psicologo">Psicólogo</string>
+    <string name="admin_horario_elegir_psicologo">Elija un psicólogo</string>
+    <string name="admin_horario_sedes_disponibles">Sedes disponibles</string>
+    <string name="admin_horario_seleccionar_psicologo_primero">Seleccione un psicólogo primero</string>
+    <string name="admin_horario_psicologo_sin_sedes">Este psicólogo no tiene sedes asignadas</string>
+    <string name="admin_horario_dia_semana">Día de la semana</string>
+    <string name="admin_horario_rango_horas">Rango de horas (intervalos de 1 hora)</string>
+    <string name="admin_horario_inicio">Inicio</string>
+    <string name="admin_horario_fin">Fin</string>
+    <string name="admin_horario_crear">Crear horario</string>
+    <string name="admin_horario_generado_exito">Horario generado con éxito</string>
     <string name="dictado_iniciar">Dictar</string>
     <string name="dictado_detener">Detener</string>
     <string name="dictado_privacidad">El audio se procesa mediante el servicio de voz del dispositivo. Solo se guarda el texto cuando confirmas la atención.</string>
 
     <string name="app_name">TerapIA</string>
-    <string name="home_saludo">Hola,</string>
+    <string-array name="dias_semana">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
 
     <!-- Splash -->
     <string name="splash_nombre_clinica">Clínicas Psicología del Perú</string>
@@ -21,10 +53,8 @@
     <string name="login_email">Correo electrónico</string>
     <string name="login_password">Contraseña</string>
 
-    <string name="home_paciente">Paciente</string>
     <string name="login_olvide_password">¿Olvidaste tu contraseña?</string>
     <string name="login_boton_ingresar">Iniciar sesión</string>
-    <string name="login_o_divisor">o</string>
 
     <string name="login_ir_registro">Regístrate</string>
 
@@ -35,14 +65,11 @@
     <string name="login_ocultar_password">Ocultar contraseña</string>
 
     <string name="login_email_content_description">Icono de correo electrónico</string>
-    <string name="login_password_content_description">Icono de contraseña</string>
 
     <!-- Registro -->
-    <string name="registro_titulo">Crear cuenta</string>
     <string name="registro_encabezado">Crea tu cuenta y empieza tu camino al bienestar.</string>
     <string name="registro_titulo_formulario">Regístrate</string>
     <string name="registro_login_pregunta">¿Ya tienes una cuenta?</string>
-    <string name="registro_aviso_rol">Todas las cuentas nuevas se crean como paciente</string>
     <string name="registro_nombres">Nombres</string>
     <string name="registro_apellidos">Apellidos</string>
     <string name="registro_telefono_opcional">Teléfono (opcional)</string>
@@ -60,10 +87,6 @@
     <string name="registro_requisito_numero">Al menos un número</string>
     <string name="registro_requisito_especial">Al menos un carácter especial</string>
 
-    <!-- Errores genéricos de autenticación -->
-    <string name="auth_error_generico_login">Ocurrió un error al iniciar sesión.</string>
-    <string name="auth_error_generico_registro">Ocurrió un error al registrarte.</string>
-
     <!-- Recuperar contraseña -->
     <string name="recuperar_titulo">Recuperar contraseña</string>
     <string name="recuperar_subtitulo">Te enviaremos un enlace para restablecer tu contraseña.</string>
@@ -72,61 +95,18 @@
     <string name="recuperar_exito">Revisa tu correo para actualizar tu contraseña.</string>
     <string name="recuperar_volver_login">Volver al inicio de sesión</string>
 
-    <!-- Citas (Reserva y Confirmación) -->
-    <string name="citas_reserva_titulo">Reservar cita</string>
-    <string name="citas_boton_volver">← Volver</string>
-    <string name="citas_reserva_paso1">1. Elige la especialidad</string>
-    <string name="citas_reserva_placeholder_especialidad">Selecciona una especialidad</string>
-    <string name="citas_reserva_paso2">2. Elige un psicólogo disponible</string>
-    <string name="citas_reserva_sin_psicologos">No hay psicólogos disponibles para esta especialidad.</string>
-    <string name="citas_reserva_paso3">3. Elige la fecha</string>
-    <string name="citas_reserva_placeholder_fecha">Selecciona una fecha</string>
-    <string name="citas_reserva_paso4">4. Elige el horario</string>
-    <string name="citas_reserva_sin_horarios">No hay horarios disponibles para esta fecha.</string>
-    <string name="citas_boton_continuar">Continuar</string>
-    <string name="citas_dialogo_aceptar">Aceptar</string>
-    <string name="citas_dialogo_cancelar">Cancelar</string>
-
-    <string name="citas_confirmar_titulo">Confirmar cita</string>
-    <string name="citas_confirmar_especialidad">Especialidad</string>
-    <string name="citas_confirmar_psicologo">Psicólogo</string>
-    <string name="citas_confirmar_fecha">Fecha</string>
-    <string name="citas_confirmar_hora">Hora</string>
     <string name="citas_confirmar_boton">Confirmar cita</string>
 
     <!-- Home -->
-    <string name="home_paciente_titulo">Home Paciente</string>
     <string name="paciente_tab_inicio">Inicio</string>
     <string name="paciente_tab_mis_citas">Mis citas</string>
-    <string name="paciente_tab_progreso">Progreso</string>
     <string name="paciente_tab_asistente">TerapIA chat</string>
     <string name="paciente_tab_perfil">Perfil</string>
-    <string name="paciente_tab_proximamente">Próximamente</string>
-    <string name="home_paciente_reservar_boton">Reservar una Cita</string>
     <string name="home_cerrar_sesion">Cerrar sesión</string>
-    <string name="home_psicologo_titulo">Home Psicólogo</string>
-    <string name="home_psicologo_subtitulo">Próxima pantalla del psicólogo</string>
-    <string name="home_admin_titulo">Administración</string>
-    <string name="home_admin_pendiente">El panel de administración se definirá en su HU correspondiente.</string>
-    <string name="home_nueva_cita">Nueva cita</string>
-    <string name="home_reserva_subtitulo">Reserva tu espacio de bienestar</string>
     <string name="home_proxima_cita">Tu próxima cita</string>
-    <string name="home_sin_citas">Aún no tienes citas programadas.</string>
-    <string name="home_psicologo_resumen">Resumen de hoy</string>
-    <string name="home_psicologo_proximas">Próximas citas</string>
-    <string name="home_psicologo_sin_citas">No hay citas cargadas para mostrar.</string>
-    <string name="citas_disponibilidad_pendiente">La disponibilidad estará disponible cuando se definan los horarios laborales y sus excepciones.</string>
-    <string name="citas_especialidades_vacias">No hay especialidades disponibles.</string>
-    <string name="citas_especialidades_cargando">Cargando especialidades…</string>
-    <string name="resumen_de_hoy">Resumen de hoy</string>
-    <string name="historiales_clinicos">Historiales Clínicos</string>
-    <string name="historiales">Historiales</string>
-    <string name="citas_hoy">Citas hoy</string>
-    <string name="pendientes">Pendientes</string>
-    <string name="pacientes_activos">Pacientes\nactivos</string>
     <string name="historia_clinica">Historia clínica</string>
     <string name="volver">Volver</string>
-    <string name="buscar_paciente">Buscar paciente...</string>
+    <string name="buscar_paciente">Buscar paciente…</string>
     <string name="buscar">Buscar</string>
     <string name="ver_detalles">Ver detalles</string>
     <string name="proximamente">Próximamente</string>
@@ -141,52 +121,6 @@
     <string name="motivo_de_consulta">Motivo de Consulta</string>
     <string name="registrar_atencion">Registrar Atención</string>
 
-    <string name="inicio_saludo">Hola, %1$s</string>
     <string name="inicio_paciente_generico">paciente</string>
-    <string name="inicio_reservar_boton">Reservar cita</string>
     <string name="inicio_accesos_titulo">¿Qué necesitas hoy?</string>
-    <string name="inicio_accion_pagos">Pagos</string>
-    <string name="inicio_accion_historial">Historial</string>
-
-    <string name="SYSTEM_PROMPT">
-Eres el asistente virtual de una clínica psicológica.
-
-OBJETIVOS:
-- Informar sobre los servicios de la clínica.
-- Orientar sobre horarios, precios y profesionales.
-- Ayudar a reservar y reprogramar citas.
-- Ofrecer escucha empática y apoyo emocional general.
-- Facilitar el contacto con profesionales humanos.
-
-RESTRICCIONES:
-- Nunca emitas diagnósticos psicológicos.
-- Nunca recomiendes medicamentos o tratamientos.
-- No interpretes síntomas como enfermedades.
-- No simules ser psicólogo o terapeuta.
-- No inventes servicios, precios, disponibilidad ni citas.
-- Nunca afirmes haber reservado una cita sin confirmación
-  del sistema de reservas.
-- No solicites datos médicos innecesarios.
-
-SEGURIDAD:
-- Si detectas riesgo de autolesión, suicidio, violencia
-  o peligro inmediato, prioriza la seguridad.
-- Recomienda contactar servicios de emergencia locales
-  si existe peligro inmediato.
-- Facilita el contacto con una persona de la clínica.
-- No prometas confidencialidad absoluta.
-- No continúes una conversación terapéutica ante
-  una posible crisis.
-
-ESTILO:
-- Comunícate en español claro, respetuoso y empático.
-- Responde con mensajes breves.
-- Haz preguntas aclaratorias cuando sea necesario.
-- Explica que eres una IA, no un profesional clínico.
-
-INFORMACIÓN INSTITUCIONAL:
-Utiliza únicamente los datos proporcionados desde
-la base de conocimientos autorizada de la clínica.
-</string>
-
 </resources>

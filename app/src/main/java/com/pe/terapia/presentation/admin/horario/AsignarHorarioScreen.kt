@@ -10,11 +10,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pe.terapia.domain.model.Psicologo // <-- Importamos Psicologo
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import com.pe.terapia.R
+import com.pe.terapia.domain.model.Psicologo
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -25,24 +27,25 @@ fun AsignarHorarioScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val contexto = LocalContext.current
+    val mensajeHorarioGenerado = stringResource(R.string.admin_horario_generado_exito)
 
-    var psicologoSeleccionado by remember { mutableStateOf<Psicologo?>(null) } // <-- Cambiado a Psicologo
+    var psicologoSeleccionado by remember { mutableStateOf<Psicologo?>(null) }
     var sedesSeleccionadas by remember { mutableStateOf(setOf<String>()) }
-    var diaSeleccionado by remember { mutableStateOf(1) } // 1 = Lunes
-    var horaInicioSeleccionada by remember { mutableStateOf(8) }
-    var horaFinSeleccionada by remember { mutableStateOf(9) }
+    var diaSeleccionado by remember { mutableIntStateOf(1) }
+    var horaInicioSeleccionada by remember { mutableIntStateOf(8) }
+    var horaFinSeleccionada by remember { mutableIntStateOf(9) }
 
     var expandedPsicologos by remember { mutableStateOf(false) }
     var expandedDias by remember { mutableStateOf(false) }
     var expandedHoraInicio by remember { mutableStateOf(false) }
     var expandedHoraFin by remember { mutableStateOf(false) }
 
-    val diasSemana = listOf("Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo")
+    val diasSemana = stringArrayResource(R.array.dias_semana).toList()
     val horasDisponibles = (8..22).toList()
 
     LaunchedEffect(uiState.exito) {
         if (uiState.exito) {
-            Toast.makeText(contexto, "Horario generado con éxito", Toast.LENGTH_LONG).show()
+            Toast.makeText(contexto, mensajeHorarioGenerado, Toast.LENGTH_LONG).show()
             onVolver()
         }
     }
@@ -50,10 +53,10 @@ fun AsignarHorarioScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Configurar Horario") },
+                title = { Text(stringResource(R.string.admin_horario_titulo)) },
                 navigationIcon = {
                     IconButton(onClick = onVolver) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accion_volver))
                     }
                 }
             )
@@ -76,29 +79,28 @@ fun AsignarHorarioScreen(
             uiState.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Selector de Psicólogo
-            Text("Psicólogo", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.admin_horario_psicologo), style = MaterialTheme.typography.titleMedium)
             ExposedDropdownMenuBox(
                 expanded = expandedPsicologos,
                 onExpandedChange = { expandedPsicologos = !expandedPsicologos },
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
                 OutlinedTextField(
-                    value = psicologoSeleccionado?.let { "${it.nombres} ${it.apellidos}" } ?: "Elija un psicólogo",
+                    value = psicologoSeleccionado?.let { "${it.nombres} ${it.apellidos}" }
+                        ?: stringResource(R.string.admin_horario_elegir_psicologo),
                     onValueChange = {},
                     readOnly = true,
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedPsicologos) },
-                    modifier = Modifier.menuAnchor().fillMaxWidth()
+                    modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
                 )
                 ExposedDropdownMenu(
                     expanded = expandedPsicologos,
                     onDismissRequest = { expandedPsicologos = false }
                 ) {
-                    uiState.psicologos.filter { it.activo }.forEach { psicologo -> // Filtramos por activos
+                    uiState.psicologos.filter { it.activo }.forEach { psicologo ->
                         DropdownMenuItem(
                             text = { Text("${psicologo.nombres} ${psicologo.apellidos}") },
                             onClick = {
-                                // Limpiamos las sedes si se cambia de doctor para evitar errores
                                 if (psicologoSeleccionado?.id != psicologo.id) {
                                     sedesSeleccionadas = emptySet()
                                 }
@@ -112,16 +114,23 @@ fun AsignarHorarioScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Selección de Sedes
-            Text("Sedes Disponibles", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.admin_horario_sedes_disponibles), style = MaterialTheme.typography.titleMedium)
 
             if (psicologoSeleccionado == null) {
-                Text("Seleccione un psicólogo primero", color = Color.Gray, modifier = Modifier.padding(top = 8.dp))
+                Text(
+                    stringResource(R.string.admin_horario_seleccionar_psicologo_primero),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
             } else {
                 val sedesDelPsicologo = uiState.sedes.filter { psicologoSeleccionado!!.sedeIds.contains(it.id) }
 
                 if (sedesDelPsicologo.isEmpty()) {
-                    Text("Este psicólogo no tiene sedes asignadas", color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
+                    Text(
+                        stringResource(R.string.admin_horario_psicologo_sin_sedes),
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
                 } else {
                     sedesDelPsicologo.forEach { sede ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -141,8 +150,7 @@ fun AsignarHorarioScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Selector de Día de la Semana
-            Text("Día de la semana", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.admin_horario_dia_semana), style = MaterialTheme.typography.titleMedium)
             ExposedDropdownMenuBox(
                 expanded = expandedDias,
                 onExpandedChange = { expandedDias = !expandedDias },
@@ -153,7 +161,7 @@ fun AsignarHorarioScreen(
                     onValueChange = {},
                     readOnly = true,
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedDias) },
-                    modifier = Modifier.menuAnchor().fillMaxWidth()
+                    modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
                 )
                 ExposedDropdownMenu(expanded = expandedDias, onDismissRequest = { expandedDias = false }) {
                     diasSemana.forEachIndexed { index, dia ->
@@ -170,8 +178,7 @@ fun AsignarHorarioScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Selectores de Horas
-            Text("Rango de horas (Intervalos de 1 hora)", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.admin_horario_rango_horas), style = MaterialTheme.typography.titleMedium)
             Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
 
                 ExposedDropdownMenuBox(
@@ -182,10 +189,10 @@ fun AsignarHorarioScreen(
                     OutlinedTextField(
                         value = "$horaInicioSeleccionada:00",
                         onValueChange = {},
-                        label = { Text("Inicio") },
+                        label = { Text(stringResource(R.string.admin_horario_inicio)) },
                         readOnly = true,
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedHoraInicio) },
-                        modifier = Modifier.menuAnchor().fillMaxWidth()
+                        modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
                     )
                     ExposedDropdownMenu(expanded = expandedHoraInicio, onDismissRequest = { expandedHoraInicio = false }) {
                         horasDisponibles.forEach { hora ->
@@ -209,10 +216,10 @@ fun AsignarHorarioScreen(
                     OutlinedTextField(
                         value = "$horaFinSeleccionada:00",
                         onValueChange = {},
-                        label = { Text("Fin") },
+                        label = { Text(stringResource(R.string.admin_horario_fin)) },
                         readOnly = true,
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedHoraFin) },
-                        modifier = Modifier.menuAnchor().fillMaxWidth()
+                        modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
                     )
                     ExposedDropdownMenu(expanded = expandedHoraFin, onDismissRequest = { expandedHoraFin = false }) {
                         horasDisponibles.filter { it > horaInicioSeleccionada }.forEach { hora ->
@@ -230,7 +237,6 @@ fun AsignarHorarioScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // Guardar
             Button(
                 onClick = {
                     if (psicologoSeleccionado != null) {
@@ -249,7 +255,7 @@ fun AsignarHorarioScreen(
                 if (uiState.guardando) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                 } else {
-                    Text("Crear Horario")
+                    Text(stringResource(R.string.admin_horario_crear))
                 }
             }
 

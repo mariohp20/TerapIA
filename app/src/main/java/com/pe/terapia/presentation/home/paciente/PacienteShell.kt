@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Chat
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Icon
@@ -47,6 +47,7 @@ import com.pe.terapia.presentation.dashboard.DashboardPacienteScreen
 import com.pe.terapia.presentation.cuenta.ConfiguracionScreen
 import com.pe.terapia.presentation.cuenta.EditarDatosScreen
 import com.pe.terapia.presentation.cuenta.AyudaSoporteScreen
+import com.pe.terapia.presentation.recursos.RecomendadorPsicoeducativoScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -60,11 +61,12 @@ sealed class PacienteTab {
     @Serializable data object EditarDatos : PacienteTab()
     @Serializable data object Configuracion : PacienteTab()
     @Serializable data object Ayuda : PacienteTab()
+    @Serializable data object Recursos : PacienteTab()
 }
 
 private data class TabPaciente(
     val ruta: PacienteTab,
-    @StringRes val etiqueta: Int,
+    @param:StringRes val etiqueta: Int,
     val icono: ImageVector,
     val iconoSeleccionado: ImageVector
 )
@@ -72,7 +74,7 @@ private data class TabPaciente(
 private val tabsPaciente = listOf(
     TabPaciente(PacienteTab.Inicio, R.string.paciente_tab_inicio, Icons.Outlined.Home, Icons.Filled.Home),
     TabPaciente(PacienteTab.MisCitas, R.string.paciente_tab_mis_citas, Icons.Outlined.CalendarMonth, Icons.Filled.CalendarMonth),
-    TabPaciente(PacienteTab.Asistente, R.string.paciente_tab_asistente, Icons.Outlined.Chat, Icons.Filled.Chat),
+    TabPaciente(PacienteTab.Asistente, R.string.paciente_tab_asistente, Icons.AutoMirrored.Outlined.Chat, Icons.AutoMirrored.Filled.Chat),
     TabPaciente(PacienteTab.Perfil, R.string.paciente_tab_perfil, Icons.Outlined.Person, Icons.Filled.Person)
 )
 
@@ -143,6 +145,7 @@ fun PacienteShell(
                     onVerDetalle = onVerDetalleCita, // Conectamos el clic en la tarjeta
                     onVerProgreso = { irATab(PacienteTab.Progreso) },
                     onVerNotificaciones = { irATab(PacienteTab.Notificaciones) },
+                    onVerRecursos = { irATab(PacienteTab.Recursos) },
                     mensajeError = mensajeError
                 )
             }
@@ -156,6 +159,9 @@ fun PacienteShell(
             }
             composable<PacienteTab.Asistente> {
                 TerapiaChatScreen()
+            }
+            composable<PacienteTab.Recursos> {
+                RecomendadorPsicoeducativoScreen(onVolver = { irATab(PacienteTab.Inicio) })
             }
             composable<PacienteTab.Perfil> {
                 PerfilScreen(

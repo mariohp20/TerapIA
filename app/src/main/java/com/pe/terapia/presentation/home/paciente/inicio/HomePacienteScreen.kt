@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +44,7 @@ fun HomePacienteScreen(
     onVerDetalle: (String) -> Unit,
     onVerProgreso: () -> Unit,
     onVerNotificaciones: () -> Unit,
+    onVerRecursos: () -> Unit,
     mensajeError: String? = null,
     viewModel: HomePacienteViewModel = koinViewModel()
 ) {
@@ -65,7 +68,8 @@ fun HomePacienteScreen(
         onVerDetalle = onVerDetalle,
         onVerProgreso = onVerProgreso,
         onToggleQr = viewModel::setMostrarQr,
-        onVerNotificaciones = onVerNotificaciones
+        onVerNotificaciones = onVerNotificaciones,
+        onVerRecursos = onVerRecursos
     )
 }
 
@@ -80,7 +84,8 @@ private fun HomePacienteContent(
     onVerDetalle: (String) -> Unit,
     onVerProgreso: () -> Unit,
     onToggleQr: (Boolean) -> Unit,
-    onVerNotificaciones: () -> Unit
+    onVerNotificaciones: () -> Unit,
+    onVerRecursos: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -112,6 +117,17 @@ private fun HomePacienteContent(
             )
         }
 
+        Card(
+            onClick = onVerRecursos,
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+        ) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.recomendador_acceso_titulo), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(stringResource(R.string.recomendador_acceso_descripcion), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+            }
+        }
+
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -120,7 +136,7 @@ private fun HomePacienteContent(
             ) {
                 Text(stringResource(R.string.home_proxima_cita), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(
-                    text = "Ver todas \u2192",
+                    text = stringResource(R.string.home_ver_todas),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.SemiBold,

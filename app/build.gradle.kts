@@ -78,21 +78,18 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.material.icons.extended)
 
-    implementation("com.google.firebase:firebase-ai")
-    implementation("com.google.firebase:firebase-appcheck-debug")
+    implementation(libs.firebase.ai)
+    debugImplementation(libs.firebase.appcheck.debug)
 
-
-    implementation("com.google.zxing:core:3.5.4")
-    implementation( "com.google.android.gms:play-services-code-scanner:16.1.0")
-
-    implementation("androidx.biometric:biometric:1.2.0-alpha05")
+    implementation(libs.zxing.core)
+    implementation(libs.play.services.code.scanner)
+    implementation(libs.androidx.biometric)
 
     // Room Database (Caché local)
-    val roomVersion = "2.8.5"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion")
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
     // Dashboard
-    implementation ("io.github.ehsannarmani:compose-charts:1.0.0")
+    implementation(libs.compose.charts)
 }

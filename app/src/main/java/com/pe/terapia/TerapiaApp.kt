@@ -1,9 +1,6 @@
 package com.pe.terapia
 
 import android.app.Application
-import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
-import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.pe.terapia.di.adminModule
 import com.pe.terapia.di.authModule
 import com.pe.terapia.di.citaModule
@@ -28,14 +25,7 @@ class TerapiaApp : Application(){
     override fun onCreate() {
         super.onCreate()
 
-        // Inicializar Firebase App Check (Debug en desarrollo, Play Integrity en producción)
-        FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
-            if (com.pe.terapia.BuildConfig.DEBUG) {
-                DebugAppCheckProviderFactory.getInstance()
-            } else {
-                PlayIntegrityAppCheckProviderFactory.getInstance()
-            }
-        )
+        AppCheckInitializer.initialize()
 
         startKoin {
             androidLogger(Level.ERROR)

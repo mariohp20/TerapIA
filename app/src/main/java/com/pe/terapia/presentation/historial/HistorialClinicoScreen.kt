@@ -47,7 +47,7 @@ fun HistorialClinicoScreen(
 
     // Estado para las pestañas
     val tabs = listOf("Resumen", "Sesiones", "Notas", "Etapas")
-    var tabSeleccionado by remember(citaId) { mutableStateOf(if (citaId.isNullOrBlank()) 0 else 1) }
+    var tabSeleccionado by remember(citaId) { mutableIntStateOf(if (citaId.isNullOrBlank()) 0 else 1) }
 
     LaunchedEffect(pacienteId, citaId) {
         viewModel.cargarHistorial(pacienteId, citaId)
