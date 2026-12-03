@@ -74,7 +74,7 @@ class RetentionWorker(context: Context, params: WorkerParameters) : CoroutineWor
         ) return
         if (!NotificationManagerCompat.from(applicationContext).areNotificationsEnabled()) return
         val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && manager.getNotificationChannel(CHANNEL_ID) == null) {
+        if (manager.getNotificationChannel(CHANNEL_ID) == null) {
             manager.createNotificationChannel(NotificationChannel(CHANNEL_ID, "Seguimiento de bienestar", NotificationManager.IMPORTANCE_DEFAULT))
         }
         val intent = PendingIntent.getActivity(

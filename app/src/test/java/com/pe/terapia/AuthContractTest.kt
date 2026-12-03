@@ -121,6 +121,10 @@ class AuthContractTest {
             return Result.success(sampleUser())
         }
 
+        override suspend fun actualizarDatosPersonales(nombres: String, apellidos: String, telefono: String?): Result<Usuario> {
+            return Result.success(sampleUser())
+        }
+
         override suspend fun registro(nombres: String, apellidos: String, correo: String, password: String, telefono: String?, dni: String): Result<Usuario> {
             registrationCalled = true
             lastNombres = nombres

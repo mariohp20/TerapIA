@@ -3,6 +3,7 @@ package com.pe.terapia.presentation.auth.utils
 import android.content.Context
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.NoCredentialException
 import com.pe.terapia.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -38,6 +39,10 @@ class GoogleAuthClient(private val context: Context) {
         } catch (exception: CancellationException) {
             // El usuario cerró el pop-up deslizando hacia abajo
             throw exception
+        } catch (exception: NoCredentialException) {
+            Result.failure(
+                IllegalStateException(context.getString(R.string.auth_google_sin_credencial), exception)
+            )
         } catch (exception: Exception) {
             Result.failure(exception)
         }

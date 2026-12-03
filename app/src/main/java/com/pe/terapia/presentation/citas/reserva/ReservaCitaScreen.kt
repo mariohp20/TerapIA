@@ -42,7 +42,7 @@ fun ReservaCitaScreen(
     viewModel: ReservaCitaViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val fechasProximas = remember { generarFechasProximas(14) }
+    val fechasProximas = remember { generarFechasProximas(21) }
 
     LaunchedEffect(uiState.especialidades) {
         if (uiState.especialidadSeleccionada == null && uiState.especialidades.isNotEmpty()) {
