@@ -8,6 +8,8 @@ import com.pe.terapia.domain.repository.ChatRepository
 import com.pe.terapia.domain.repository.RecomendadorMaterialRepository
 import com.pe.terapia.domain.usecase.chat.EnviarMensajeChatUseCase
 import com.pe.terapia.domain.usecase.recursos.ObtenerRecomendacionesPsicoeducativasUseCase
+import com.pe.terapia.domain.usecase.recursos.GuardarValoracionPsicoeducativaUseCase
+import com.pe.terapia.domain.usecase.recursos.ObtenerValoracionesPsicoeducativasUseCase
 import com.pe.terapia.presentation.recursos.RecomendadorPsicoeducativoViewModel
 import com.pe.terapia.presentation.home.paciente.chat.TerapiaChatViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -21,5 +23,7 @@ val chatModule = module {
     single { GeminiRecomendadorDataSource() }
     single<RecomendadorMaterialRepository> { RecomendadorMaterialRepositoryImpl(get()) }
     factory { ObtenerRecomendacionesPsicoeducativasUseCase(get()) }
-    viewModel { RecomendadorPsicoeducativoViewModel(get()) }
+    factory { ObtenerValoracionesPsicoeducativasUseCase(get()) }
+    factory { GuardarValoracionPsicoeducativaUseCase(get()) }
+    viewModel { RecomendadorPsicoeducativoViewModel(get(), get(), get(), get()) }
 }

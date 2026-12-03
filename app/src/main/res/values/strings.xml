@@ -4,11 +4,15 @@
     <string name="recomendador_acceso_descripcion">Explora material general recomendado según el tema que elijas.</string>
     <string name="recomendador_titulo">Recursos de bienestar</string>
     <string name="recomendador_elegir_tema">Elige un tema general</string>
-    <string name="recomendador_privacidad">La IA selecciona dos recursos informativos del catálogo de la app. Solo se envían el tema elegido y las opciones disponibles; no enviamos citas, notas ni historia clínica.</string>
+    <string name="recomendador_privacidad">La IA elige recursos del catálogo usando el tema y tus valoraciones generales. Estas se guardan en este dispositivo. No se envían tu cuenta, citas, notas ni historia clínica.</string>
     <string name="recomendador_boton">Recomendar recursos</string>
     <string name="recomendador_error">No se pudieron cargar los recursos. Inténtalo de nuevo.</string>
     <string name="recomendador_duracion">Duración aproximada: %1$s</string>
     <string name="recomendador_disclaimer">Material informativo general; no reemplaza una evaluación ni la orientación de un profesional.</string>
+    <string name="recomendador_valorar">¿Te sirvió este recurso?</string>
+    <string name="recomendador_me_sirvio">Me sirvió</string>
+    <string name="recomendador_no_me_sirvio">No me sirvió</string>
+    <string name="recomendador_util_puede_repetirse">Lo marcaste como útil. Puede volver a aparecer si sigue siendo pertinente.</string>
     <string name="accion_volver">Volver</string>
     <string name="auth_google_sin_credencial">No se encontró una cuenta de Google disponible en este dispositivo.</string>
     <string name="admin_horario_titulo">Configurar horario</string>

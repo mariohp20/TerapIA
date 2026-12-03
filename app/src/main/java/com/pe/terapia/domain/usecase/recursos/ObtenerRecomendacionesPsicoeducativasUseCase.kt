@@ -7,5 +7,8 @@ class ObtenerRecomendacionesPsicoeducativasUseCase(
 ) {
     fun obtenerTemas() = repository.obtenerTemas()
 
-    suspend operator fun invoke(temaId: String) = repository.recomendar(temaId)
+    suspend operator fun invoke(
+        temaId: String,
+        valoraciones: Map<String, Boolean>
+    ) = repository.recomendar(temaId, valoraciones)
 }

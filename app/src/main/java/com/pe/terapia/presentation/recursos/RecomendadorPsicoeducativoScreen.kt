@@ -110,6 +110,26 @@ fun RecomendadorPsicoeducativoScreen(
                         }
                         Text(recurso.descripcion, style = MaterialTheme.typography.bodyMedium)
                         Text(stringResource(R.string.recomendador_duracion, recurso.duracion), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.recomendador_valorar), style = MaterialTheme.typography.labelLarge)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilterChip(
+                                selected = state.valoraciones[recurso.id] == true,
+                                onClick = { viewModel.valorarRecurso(recurso.id, true) },
+                                label = { Text(stringResource(R.string.recomendador_me_sirvio)) }
+                            )
+                            FilterChip(
+                                selected = state.valoraciones[recurso.id] == false,
+                                onClick = { viewModel.valorarRecurso(recurso.id, false) },
+                                label = { Text(stringResource(R.string.recomendador_no_me_sirvio)) }
+                            )
+                        }
+                        if (state.valoraciones[recurso.id] == true) {
+                            Text(
+                                stringResource(R.string.recomendador_util_puede_repetirse),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }

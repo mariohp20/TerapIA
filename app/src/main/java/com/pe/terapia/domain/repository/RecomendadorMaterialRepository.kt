@@ -5,5 +5,8 @@ import com.pe.terapia.domain.model.TemaPsicoeducativo
 
 interface RecomendadorMaterialRepository {
     fun obtenerTemas(): List<TemaPsicoeducativo>
-    suspend fun recomendar(temaId: String): Result<List<RecursoPsicoeducativo>>
+    suspend fun recomendar(
+        temaId: String,
+        valoraciones: Map<String, Boolean>
+    ): Result<List<RecursoPsicoeducativo>>
 }

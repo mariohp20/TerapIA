@@ -39,6 +39,20 @@ class RecomendadorMaterialRepositoryImpl(
             duracion = "2 minutos"
         ),
         RecursoPsicoeducativo(
+            id = "pausa-movimiento-suave",
+            temaId = "pausas",
+            titulo = "Pausa de movimiento suave",
+            descripcion = "Si te resulta cómodo, cambia de postura y estira suavemente brazos y hombros durante unos segundos.",
+            duracion = "2 minutos"
+        ),
+        RecursoPsicoeducativo(
+            id = "descanso-visual",
+            temaId = "pausas",
+            titulo = "Descanso para la vista",
+            descripcion = "Aparta la mirada de la pantalla y observa un objeto a cierta distancia durante unos instantes.",
+            duracion = "1 minuto"
+        ),
+        RecursoPsicoeducativo(
             id = "rutina-descanso",
             temaId = "descanso",
             titulo = "Rutina para cerrar el día",
@@ -58,6 +72,20 @@ class RecomendadorMaterialRepositoryImpl(
             titulo = "Cierre sencillo del día",
             descripcion = "Anota una tarea pendiente para mañana y elige una actividad tranquila para cerrar el día de hoy.",
             duracion = "3 minutos"
+        ),
+        RecursoPsicoeducativo(
+            id = "lista-para-manana",
+            temaId = "descanso",
+            titulo = "Deja una lista breve para mañana",
+            descripcion = "Escribe hasta tres pendientes para mañana y guarda la lista para retomarla al iniciar el día.",
+            duracion = "3 minutos"
+        ),
+        RecursoPsicoeducativo(
+            id = "ambiente-tranquilo",
+            temaId = "descanso",
+            titulo = "Prepara un ambiente tranquilo",
+            descripcion = "Prueba bajar el brillo de las pantallas y reducir notificaciones antes de tu hora habitual de descanso.",
+            duracion = "5 minutos"
         ),
         RecursoPsicoeducativo(
             id = "mensaje-yo",
@@ -81,6 +109,20 @@ class RecomendadorMaterialRepositoryImpl(
             duracion = "2 minutos"
         ),
         RecursoPsicoeducativo(
+            id = "conversacion-en-primera-persona",
+            temaId = "comunicacion",
+            titulo = "Habla desde tu experiencia",
+            descripcion = "Puedes comenzar una conversación describiendo lo que observaste y cómo lo viviste, sin asumir lo que la otra persona piensa.",
+            duracion = "3 minutos"
+        ),
+        RecursoPsicoeducativo(
+            id = "aclarar-lo-escuchado",
+            temaId = "comunicacion",
+            titulo = "Aclara lo que entendiste",
+            descripcion = "Resume una idea con tus propias palabras y pregunta si captaste el mensaje como la otra persona quería expresarlo.",
+            duracion = "3 minutos"
+        ),
+        RecursoPsicoeducativo(
             id = "pausa-personal",
             temaId = "autocuidado",
             titulo = "Agenda una pausa personal",
@@ -100,16 +142,34 @@ class RecomendadorMaterialRepositoryImpl(
             titulo = "Elige un paso pequeño",
             descripcion = "Divide una tarea cotidiana en un paso breve y decide cuándo te resultaría realista hacerlo.",
             duracion = "3 minutos"
+        ),
+        RecursoPsicoeducativo(
+            id = "ordenar-un-espacio",
+            temaId = "autocuidado",
+            titulo = "Ordena un espacio pequeño",
+            descripcion = "Elige una superficie o un cajón y dedica unos minutos a dejarlo más cómodo para usar.",
+            duracion = "5 minutos"
+        ),
+        RecursoPsicoeducativo(
+            id = "actividad-agradable",
+            temaId = "autocuidado",
+            titulo = "Reserva un momento agradable",
+            descripcion = "Piensa en una actividad cotidiana que disfrutes y busca un momento breve y realista para hacerla.",
+            duracion = "3 minutos"
         )
     )
 
     override fun obtenerTemas() = temas
 
-    override suspend fun recomendar(temaId: String): Result<List<RecursoPsicoeducativo>> = try {
+    override suspend fun recomendar(
+        temaId: String,
+        valoraciones: Map<String, Boolean>
+    ): Result<List<RecursoPsicoeducativo>> = try {
         val tema = temas.firstOrNull { it.id == temaId } ?: error("Selecciona un tema válido.")
         val recursos = catalogo.filter { it.temaId == temaId }
         val catalogoPermitido = recursos.joinToString("\n") { "${it.id}: ${it.titulo} — ${it.descripcion}" }
-        val respuesta = dataSource.seleccionarIds(tema.id, tema.titulo, catalogoPermitido)
+        val valoracionesDelTema = valoraciones.filterKeys { id -> recursos.any { it.id == id } }
+        val respuesta = dataSource.seleccionarIds(tema.id, tema.titulo, catalogoPermitido, valoracionesDelTema)
         val idsValidos = respuesta
             .split(Regex("[,\\n;\\s]+"))
             .map { it.trim().lowercase().replace(Regex("[^a-z0-9-]"), "") }
