@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Política de privacidad de TerapIA, prototipo académico para pruebas.">
+  <title>Política de privacidad | TerapIA</title>
+  <style>
+    :root { color-scheme: light; --ink: #25333a; --muted: #53656b; --brand: #147d72; --paper: #f4f8f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+    main { max-width: 880px; margin: 0 auto; padding: clamp(24px, 5vw, 48px); background: #fff; border-radius: 20px; }
+    h1, h2 { line-height: 1.25; }
+    h1 { color: var(--brand); margin-top: 0; }
+    h2 { margin-top: 32px; font-size: 1.25rem; }
+    p, li { color: var(--muted); }
+    a { color: var(--brand); overflow-wrap: anywhere; }
+    .updated { font-size: .92rem; }
+    .notice { padding: 16px 18px; border-left: 4px solid var(--brand); background: #e9f5f2; border-radius: 8px; }
+    @media (max-width: 520px) { body { padding: 12px; } main { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Política de privacidad de TerapIA</h1>
+  <p class="updated"><strong>Última actualización:</strong> 5 de diciembre de 2026</p>
+
+  <p>TerapIA es un prototipo académico para gestionar citas psicológicas y mostrar herramientas de apoyo psicoeducativo. Esta política describe los datos tratados por la versión de prueba y cómo solicitar información o eliminación.</p>
+  <p class="notice"><strong>Versión de prueba:</strong> usa únicamente cuentas y datos ficticios. No ingreses historias clínicas reales ni uses esta versión para una emergencia o como sustituto de atención profesional. El chatbot no diagnostica ni prescribe tratamientos.</p>
+
+  <h2>1. Datos que puede tratar la aplicación</h2>
+  <ul>
+    <li><strong>Cuenta y perfil:</strong> UID de Firebase Authentication, correo electrónico, nombres, apellidos, teléfono, DNI cuando corresponde, rol y estado de la cuenta.</li>
+    <li><strong>Citas y atención:</strong> paciente y profesional asociados, sede, especialidad, fecha, hora, estado de la cita y, cuando se registra una atención, motivo de consulta, observaciones, evaluación, evolución, indicaciones y etapas del proceso terapéutico. Estos registros pueden contener información sensible de salud.</li>
+    <li><strong>Pagos de prueba:</strong> monto, moneda, estado, método declarado, referencia de prueba y comprobante. La versión actual simula el pago en línea; no procesa números de tarjeta ni credenciales bancarias mediante una pasarela real.</li>
+    <li><strong>Chat de IA:</strong> el mensaje que escribes y parte del contexto reciente de esa conversación se envían para generar una respuesta. La aplicación no guarda el historial del chatbot en Firestore; permanece en el estado de la pantalla durante la sesión. No escribas información que identifique a un paciente ni detalles clínicos.</li>
+    <li><strong>Recomendaciones psicoeducativas:</strong> se envían a Gemini el tema general elegido, el catálogo de recursos y valoraciones generales de recursos. Esta solicitud no incluye UID, citas, notas ni historia clínica.</li>
+    <li><strong>Dictado de atención:</strong> si el profesional activa el micrófono, Android inicia el servicio de reconocimiento de voz disponible en el dispositivo. Ese servicio puede procesar el audio para producir una transcripción. TerapIA no almacena el audio; el texto solo se incorpora al registro clínico si el profesional confirma y guarda la atención.</li>
+    <li><strong>Ubicación y cámara:</strong> al pedir indicaciones, la aplicación solicita ubicación mientras se calcula la distancia a la sede y abre Google Maps u otra aplicación de mapas. La ubicación se obtiene por acción del usuario y TerapIA no la escribe en Firestore. El escáner usa la cámara cuando el usuario inicia el escaneo de un QR de cita.</li>
+    <li><strong>Caché del dispositivo:</strong> Room puede guardar temporalmente la próxima cita del paciente, la agenda del profesional y notificaciones para mostrarlas sin conexión. La caché puede permanecer en el dispositivo después de cerrar sesión; se elimina al borrar los datos de la aplicación o desinstalarla.</li>
+  </ul>
+
+  <h2>2. Para qué se usan</h2>
+  <p>Los datos se utilizan para autenticar cuentas, mostrar funciones según el rol, gestionar citas, mantener registros de atención de prueba, generar comprobantes simulados, enviar recordatorios locales y ofrecer el chatbot y las recomendaciones solicitadas por el usuario.</p>
+  <p>La ubicación solo se usa si solicitas cómo llegar. El micrófono solo se usa mientras activas el dictado. La cámara se usa al iniciar el escaneo de un QR.</p>
+
+  <h2>3. Servicios externos</h2>
+  <ul>
+    <li><strong>Firebase de Google:</strong> Authentication y Cloud Firestore alojan la cuenta y los datos de la aplicación. Firebase AI Logic envía los mensajes del chatbot y las solicitudes de selección de recursos al modelo Gemini de Google para generar resultados.</li>
+    <li><strong>Reconocimiento de voz de Android:</strong> el proveedor de reconocimiento configurado en el dispositivo procesa la solicitud de dictado. El proveedor disponible puede ser Google u otro servicio instalado.</li>
+    <li><strong>Mapas:</strong> si solicitas indicaciones, se abre Google Maps o una aplicación compatible; esa aplicación puede tratar ubicación y destino conforme a sus propias políticas.</li>
+    <li><strong>Nager.Date:</strong> al consultar feriados, se envían el año y el código de país. La solicitud no incluye UID, cita ni historia clínica.</li>
+    <li><strong>WhatsApp:</strong> si eliges contactar soporte, se abre WhatsApp con el número indicado; el uso posterior queda sujeto a las políticas de WhatsApp.</li>
+  </ul>
+  <p>Los servicios externos reciben los datos necesarios para atender la solicitud correspondiente y pueden procesar datos técnicos de conexión según sus propias condiciones y políticas. TerapIA no integra publicidad en esta versión.</p>
+
+  <h2>4. Almacenamiento, acceso y seguridad</h2>
+  <p>Los perfiles, citas, pagos simulados y registros de atención se almacenan en Firebase. El acceso a las funciones de la aplicación se controla mediante autenticación, roles y reglas de Firestore. Una copia limitada de citas, agendas y notificaciones puede quedar en la base local Room del dispositivo para funciones sin conexión. No afirmamos que esa caché local esté cifrada por la aplicación.</p>
+  <p>Los datos de prueba se conservarán mientras sean necesarios para evaluar y operar el prototipo. El equipo debe eliminar los datos de prueba cuando dejen de ser necesarios. No existe un plazo automático de eliminación configurado para todos los registros de Firestore.</p>
+
+  <h2>5. Solicitudes de acceso, corrección o eliminación</h2>
+  <p>Puedes solicitar acceso, corrección o eliminación de datos escribiendo por WhatsApp al <a href="https://wa.me/51933734545?text=Hola%2C%20quiero%20hacer%20una%20solicitud%20de%20privacidad%20sobre%20TerapIA">+51 933 734 545</a>. Desde la aplicación, abre <strong>Perfil &gt; Ayuda y soporte &gt; Contactar por WhatsApp</strong> y explica que se trata de una solicitud de privacidad o eliminación de cuenta. Incluye el correo asociado a la cuenta; no envíes contraseñas ni información clínica por WhatsApp. El equipo verificará la solicitud y tramitará manualmente la eliminación de los datos asociados en Firebase. La caché local se puede retirar borrando los datos de TerapIA o desinstalando la aplicación.</p>
+
+  <h2>6. Menores de edad y atención de emergencia</h2>
+  <p>Esta versión de prueba no está destinada a menores ni a la atención de emergencias. Si existe peligro inmediato, contacta los servicios de emergencia de tu localidad o acude a un centro de salud.</p>
+
+  <h2>7. Contacto de privacidad</h2>
+  <p>Para consultas sobre esta política o solicitudes de datos, contacta al equipo del proyecto TerapIA por <a href="https://wa.me/51933734545">WhatsApp al +51 933 734 545</a>.</p>
+</main>
+</body>
+</html>
