@@ -19,3 +19,13 @@ local.properties
 .kotlin/
 functions/
 firebase.json
+
+# Signing & Keystore security
+*.jks
+*.keystore
+key.properties
+*.aab
+/app/release/
+
+# Test credentials security
+docs/google_play_test_credentials.md
